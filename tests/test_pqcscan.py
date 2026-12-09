@@ -1,15 +1,13 @@
 import json
 import os
-import re
 import tempfile
 import unittest
 from datetime import date
 
-from pqcscan import dinamo, kb, policy, reporters, rules, scanner, scoring
+from pqcscan import kb, policy, reporters, rules, scanner, scoring
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 EX = os.path.join(HERE, "..", "examples")
-HEADER = os.environ.get("DINAMO_H", os.path.join(HERE, "..", "..", "dinamo.h"))
 TODAY = policy.Profile(as_of=date(2026, 12, 9))
 
 
@@ -29,40 +27,22 @@ def algs(res):
     return {f.alg for f in res.findings}
 
 
-class TestDinamo(unittest.TestCase):
-    @unittest.skipUnless(os.path.isfile(HEADER), "dinamo.h ausente")
-    def test_numeric_tables_match_header(self):
-        text = _read(HEADER)
-        defs = {s: int(v) for s, v in re.findall(r"#define\s+(ALG_\w+)\s+\((\d+)\)", text)}
-        for ns in (dinamo.KEY_NS, dinamo.HASH_NS):
-            for val, sym in ns.items():
-                self.assertEqual(defs[sym], val, f"{sym} deveria ser {defs.get(sym)}")
+class TestOpenSSL(unittest.TestCase):
+    def test_c_legacy_apis(self):
+        code = ("void f(){ EVP_RSA_gen(1024); SHA1(d, n, o);\n"
+                "  EVP_EncryptInit_ex(c, EVP_aes_128_ecb(), 0, k, 0); }\n")
+        a = algs(scan_snippet(code, "a.c"))
+        self.assertTrue({"RSA1024", "SHA1", "ECB"} <= a, a)
 
-    @unittest.skipUnless(os.path.isfile(HEADER), "dinamo.h ausente")
-    def test_header_fully_classified(self):
-        cov = dinamo.coverage(_read(HEADER))
-        self.assertEqual(cov["unclassified"], [])
-        self.assertIn("ALG_ML_KEM_768", cov["pqc_symbols"])
-
-    def test_numeric_id_resolved_by_call_context(self):
-        code = '#include "dinamo.h"\nvoid f(){ DGenerateKey(h, "k", 2, 0, &k); DCreateHash(h, 2, 0, 0, &x); }\n'
-        res = scan_snippet(code, "a.c")
-        self.assertIn("3DES_112", algs(res))   # namespace de chaves: 2 = ALG_3DES_112
-        self.assertIn("SHA1", algs(res))       # namespace de hash:   2 = ALG_SHA1
-        self.assertTrue(any(f.rule == "PQC013" for f in res.findings))
-
-    def test_generic_modes_need_sdk_marker(self):
-        self.assertNotIn("ECB", algs(scan_snippet("int m = MODE_ECB;\n", "a.c")))
-        self.assertIn("ECB", algs(scan_snippet('#include "dinamo.h"\nint m = MODE_ECB;\n', "a.c")))
-
-    def test_pqc_functions(self):
-        res = scan_snippet('#include "dinamo.h"\nint x(){return DKemEncaps(h,1,0,pk,n,o,0);}\n', "a.c")
+    def test_c_pqc_apis(self):
+        res = scan_snippet("int x(){ return OQS_KEM_new(OQS_KEM_alg_ml_kem_768) != 0; }\n", "a.c")
+        self.assertIn("ML_KEM_768", algs(res))
         self.assertTrue(any(f.rule == "PQC100" for f in res.findings))
 
 
 class TestDetectors(unittest.TestCase):
     def test_comments_ignored(self):
-        res = scan_snippet("// usar MD5 aqui? 'md5'\n/* ALG_SHA1 */\nint x;\n", "a.c")
+        res = scan_snippet("// usar MD5 aqui? 'md5'\n/* SHA1(d, n, o) */\nint x;\n", "a.c")
         self.assertEqual(res.findings, [])
 
     def test_python_docstring_not_code(self):

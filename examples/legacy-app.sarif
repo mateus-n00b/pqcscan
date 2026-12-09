@@ -190,40 +190,10 @@
               }
             },
             {
-              "id": "PQC013",
-              "name": "PQC013",
-              "shortDescription": {
-                "text": "Identificador de algoritmo numérico (prejudica agilidade)"
-              },
-              "helpUri": "https://doi.org/10.6028/NIST.IR.8547",
-              "properties": {
-                "tags": [
-                  "security",
-                  "cryptography",
-                  "post-quantum"
-                ]
-              }
-            },
-            {
               "id": "PQC014",
               "name": "PQC014",
               "shortDescription": {
                 "text": "Validação TLS/JWT desativada"
-              },
-              "helpUri": "https://doi.org/10.6028/NIST.IR.8547",
-              "properties": {
-                "tags": [
-                  "security",
-                  "cryptography",
-                  "post-quantum"
-                ]
-              }
-            },
-            {
-              "id": "PQC015",
-              "name": "PQC015",
-              "shortDescription": {
-                "text": "Domínio legado com dependência de TDES (EFT)"
               },
               "helpUri": "https://doi.org/10.6028/NIST.IR.8547",
               "properties": {
@@ -293,17 +263,17 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "src/hsm_sign.c"
+                  "uri": "src/legacy_crypto.c"
                 },
                 "region": {
                   "startLine": 12,
-                  "startColumn": 55
+                  "startColumn": 12
                 }
               }
             }
           ],
           "partialFingerprints": {
-            "pqcscan/v1": "9f6c1047f61ed63f"
+            "pqcscan/v1": "a36947630b6d4d3c"
           },
           "properties": {
             "severity": "BLOCKER",
@@ -321,17 +291,17 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "src/hsm_sign.c"
+                  "uri": "src/legacy_crypto.c"
                 },
                 "region": {
-                  "startLine": 26,
-                  "startColumn": 27
+                  "startLine": 23,
+                  "startColumn": 5
                 }
               }
             }
           ],
           "partialFingerprints": {
-            "pqcscan/v1": "33ccc54f9d3640e2"
+            "pqcscan/v1": "7e9038e37260a9e4"
           },
           "properties": {
             "severity": "BLOCKER",
@@ -741,77 +711,21 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "src/hsm_sign.c"
+                  "uri": "src/legacy_crypto.c"
                 },
                 "region": {
-                  "startLine": 13,
-                  "startColumn": 48
+                  "startLine": 17,
+                  "startColumn": 37
                 }
               }
             }
           ],
           "partialFingerprints": {
-            "pqcscan/v1": "1350c7a2b6e84958"
+            "pqcscan/v1": "51d19aaa6fe48153"
           },
           "properties": {
             "severity": "CRITICAL",
             "algorithm": "P-256",
-            "quantum": "vulnerable"
-          }
-        },
-        {
-          "ruleId": "PQC003",
-          "level": "error",
-          "message": {
-            "text": "3DES (3 chaves): TDEA desautorizado para cifração após 2023 (SP 800-131A r2); bloco de 64 bits (Sweet32). Correção: Use AES-256 em modo autenticado (GCM) ou Ascon-AEAD128."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "src/hsm_sign.c"
-                },
-                "region": {
-                  "startLine": 14,
-                  "startColumn": 50
-                }
-              }
-            }
-          ],
-          "partialFingerprints": {
-            "pqcscan/v1": "974f69a91e3c8d41"
-          },
-          "properties": {
-            "severity": "CRITICAL",
-            "algorithm": "3DES (3 chaves)",
-            "quantum": "resistant"
-          }
-        },
-        {
-          "ruleId": "PQC001",
-          "level": "error",
-          "message": {
-            "text": "RSA-2048 é vulnerável ao algoritmo de Shor — risco HNDL (Mosca: 2026+X5+Y5 > Z2035) Correção: Migre para ML-KEM-768 (FIPS 203) ou híbrido X25519MLKEM768 durante a transição."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "src/hsm_sign.c"
-                },
-                "region": {
-                  "startLine": 15,
-                  "startColumn": 51
-                }
-              }
-            }
-          ],
-          "partialFingerprints": {
-            "pqcscan/v1": "01e493c29fb2fba4"
-          },
-          "properties": {
-            "severity": "CRITICAL",
-            "algorithm": "RSA-2048",
             "quantum": "vulnerable"
           }
         },
@@ -825,21 +739,49 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "src/hsm_sign.c"
+                  "uri": "src/legacy_crypto.c"
                 },
                 "region": {
-                  "startLine": 25,
-                  "startColumn": 27
+                  "startLine": 22,
+                  "startColumn": 5
                 }
               }
             }
           ],
           "partialFingerprints": {
-            "pqcscan/v1": "e7f154742763d70d"
+            "pqcscan/v1": "c3597f391fbc393f"
           },
           "properties": {
             "severity": "CRITICAL",
             "algorithm": "SHA-1",
+            "quantum": "resistant"
+          }
+        },
+        {
+          "ruleId": "PQC003",
+          "level": "error",
+          "message": {
+            "text": "3DES (3 chaves): TDEA desautorizado para cifração após 2023 (SP 800-131A r2); bloco de 64 bits (Sweet32). Correção: Use AES-256 em modo autenticado (GCM) ou Ascon-AEAD128."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/legacy_crypto.c"
+                },
+                "region": {
+                  "startLine": 29,
+                  "startColumn": 29
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "201045827b35d593"
+          },
+          "properties": {
+            "severity": "CRITICAL",
+            "algorithm": "3DES (3 chaves)",
             "quantum": "resistant"
           }
         },
@@ -853,17 +795,17 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "src/hsm_sign.c"
+                  "uri": "src/legacy_crypto.c"
                 },
                 "region": {
-                  "startLine": 33,
-                  "startColumn": 20
+                  "startLine": 30,
+                  "startColumn": 36
                 }
               }
             }
           ],
           "partialFingerprints": {
-            "pqcscan/v1": "9a542ab65d09d861"
+            "pqcscan/v1": "8c91465daf339e75"
           },
           "properties": {
             "severity": "CRITICAL",
@@ -881,17 +823,17 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "src/hsm_sign.c"
+                  "uri": "src/legacy_crypto.c"
                 },
                 "region": {
-                  "startLine": 42,
+                  "startLine": 40,
                   "startColumn": 12
                 }
               }
             }
           ],
           "partialFingerprints": {
-            "pqcscan/v1": "6f50985e36343d79"
+            "pqcscan/v1": "54f87108de88b487"
           },
           "properties": {
             "severity": "CRITICAL",
@@ -1021,17 +963,17 @@
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "src/hsm_sign.c"
+                  "uri": "src/legacy_crypto.c"
                 },
                 "region": {
-                  "startLine": 34,
-                  "startColumn": 20
+                  "startLine": 35,
+                  "startColumn": 48
                 }
               }
             }
           ],
           "partialFingerprints": {
-            "pqcscan/v1": "10a94d8c2d9c2f5c"
+            "pqcscan/v1": "e72019fbc515e9ca"
           },
           "properties": {
             "severity": "MAJOR",
@@ -1152,62 +1094,6 @@
           }
         },
         {
-          "ruleId": "PQC013",
-          "level": "note",
-          "message": {
-            "text": "DGenerateKey() com ID numérico 6 (= ALG_RSA_2048); use a constante simbólica — valores colidem entre namespaces (ex.: 2 = ALG_SHA1 = ALG_3DES_112). Correção: Migre para ML-KEM-768 (FIPS 203) ou híbrido X25519MLKEM768 durante a transição. / Migre para ML-DSA-65 (FIPS 204) ou SLH-DSA (FIPS 205); considere assinatura dupla/composta na transição."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "src/hsm_sign.c"
-                },
-                "region": {
-                  "startLine": 15,
-                  "startColumn": 51
-                }
-              }
-            }
-          ],
-          "partialFingerprints": {
-            "pqcscan/v1": "d2b8437f7060d327"
-          },
-          "properties": {
-            "severity": "MINOR",
-            "algorithm": "RSA-2048",
-            "quantum": "vulnerable"
-          }
-        },
-        {
-          "ruleId": "PQC013",
-          "level": "note",
-          "message": {
-            "text": "DCreateHash() com ID numérico 1 (= ALG_MD5); use a constante simbólica — valores colidem entre namespaces (ex.: 2 = ALG_SHA1 = ALG_3DES_112). Correção: Use SHA-256/SHA-384/SHA-512 ou SHA3-256+ (SHA-384+ p/ categoria 4-5)."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "src/hsm_sign.c"
-                },
-                "region": {
-                  "startLine": 26,
-                  "startColumn": 27
-                }
-              }
-            }
-          ],
-          "partialFingerprints": {
-            "pqcscan/v1": "b9fe0418a152b1c5"
-          },
-          "properties": {
-            "severity": "MINOR",
-            "algorithm": "MD5",
-            "quantum": "resistant"
-          }
-        },
-        {
           "ruleId": "PQC005",
           "level": "note",
           "message": {
@@ -1292,31 +1178,31 @@
           }
         },
         {
-          "ruleId": "PQC015",
+          "ruleId": "PQC102",
           "level": "note",
           "message": {
-            "text": "Migre chaves de pagamento para AES (DUKPT AES X9.24-3, TR-31 key block 'D'). Correção: Migre chaves de pagamento para AES (DUKPT AES X9.24-3, TR-31 key block 'D')."
+            "text": "AES-128: categoria PQ 1 Correção: Para dados de longa duração considere AES-256 (categoria 5 / CNSA 2.0)."
           },
           "locations": [
             {
               "physicalLocation": {
                 "artifactLocation": {
-                  "uri": "src/hsm_sign.c"
+                  "uri": "src/legacy_crypto.c"
                 },
                 "region": {
-                  "startLine": 47,
-                  "startColumn": 12
+                  "startLine": 30,
+                  "startColumn": 36
                 }
               }
             }
           ],
           "partialFingerprints": {
-            "pqcscan/v1": "619711acd770d05f"
+            "pqcscan/v1": "d827f084c2c88c50"
           },
           "properties": {
             "severity": "INFO",
-            "algorithm": "Operação EFT/pagamentos (TDES legado)",
-            "quantum": null
+            "algorithm": "AES-128",
+            "quantum": "resistant"
           }
         },
         {
@@ -1377,7 +1263,7 @@
         }
       ],
       "properties": {
-        "pqcMaturityIndex": 1.7,
+        "pqcMaturityIndex": 1.9,
         "rating": "E",
         "level": 0
       }

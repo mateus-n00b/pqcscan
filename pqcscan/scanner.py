@@ -7,12 +7,12 @@ import os
 import re
 from dataclasses import asdict, dataclass, field
 
-from . import dinamo, kb, policy, rules
+from . import kb, policy, rules
 
 DEFAULT_EXCLUDES = [".git/*", "*/.git/*", "node_modules/*", "*/node_modules/*", "vendor/*", "*/vendor/*",
                     "third_party/*", "*/third_party/*", "build/*", "dist/*", "target/*", "*/target/*",
                     ".venv/*", "*/.venv/*", "*/_vendor/*", "site-packages/*", "*/site-packages/*", "venv/*", "__pycache__/*", "*/__pycache__/*", "*.min.js",
-                    "dinamo.h", "*/dinamo.h", "package-lock.json", "*/package-lock.json"]
+                    "package-lock.json", "*/package-lock.json"]
 MAX_SIZE = 2 * 1024 * 1024
 GENERIC_OF = {
     "RSA": lambda x: x.startswith("RSA") and x[3:].isdigit(),
@@ -102,8 +102,6 @@ def scan_text(text: str, rel: str, lang: str) -> list[rules.Hit]:
     code, lits = rules.strip_comments(text, lang)
     hits += rules.literal_hits(lits)
     hits += rules.api_hits(code, lang)
-    if lang in ("c", "java", "cs", "py", "go", "js"):
-        hits += dinamo.hits(code)
     return hits
 
 

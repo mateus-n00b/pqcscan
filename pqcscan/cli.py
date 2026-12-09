@@ -7,7 +7,7 @@ import os
 import sys
 from datetime import date
 
-from . import __version__, dinamo, policy, reporters, scanner, scoring
+from . import __version__, policy, reporters, scanner, scoring
 
 try:
     import tomllib
@@ -84,17 +84,6 @@ def cmd_scan(a) -> int:
     return 0
 
 
-def cmd_coverage(a) -> int:
-    with open(a.header, encoding="utf-8", errors="replace") as fh:
-        cov = dinamo.coverage(fh.read())
-    print(f"dinamo.h: {cov['total']} símbolos ALG_* | classificados: {cov['classified']} | "
-          f"não-cripto ignorados: {cov['ignored_non_crypto']} | NÃO classificados: {len(cov['unclassified'])}")
-    print(f"Símbolos PQC suportados pelo HSM: {', '.join(cov['pqc_symbols'])}")
-    for s in cov["unclassified"]:
-        print(f"  ? {s}")
-    return 1 if cov["unclassified"] and a.strict else 0
-
-
 def cmd_rules(_a) -> int:
     for r, d in policy.RULES.items():
         print(f"{r}  {d}")
@@ -126,16 +115,11 @@ def main(argv=None) -> int:
     s.add_argument("--show-info", action="store_true", help="exibe achados INFO (positivos) no console")
     s.set_defaults(func=cmd_scan)
 
-    c = sub.add_parser("dinamo-coverage", help="verifica se a base de regras cobre um dinamo.h")
-    c.add_argument("header")
-    c.add_argument("--strict", action="store_true")
-    c.set_defaults(func=cmd_coverage)
-
     r = sub.add_parser("rules", help="lista regras")
     r.set_defaults(func=cmd_rules)
 
     argv = list(sys.argv[1:] if argv is None else argv)
-    if argv and argv[0] not in ("scan", "dinamo-coverage", "rules", "-h", "--help", "--version"):
+    if argv and argv[0] not in ("scan", "rules", "-h", "--help", "--version"):
         argv.insert(0, "scan")
     a = p.parse_args(argv or ["scan"])
     return a.func(a)

@@ -13,7 +13,7 @@ Dimensões sem evidência (N/A) saem da média e os pesos são renormalizados.
                                    (cat5=10 ... cat1=6, 112 bits=3, quebrado=0).
   D4 Agilidade criptográfica(20%)  heurística: dispersão de uso por arquivos,
                                    externalização em configuração, coexistência
-                                   clássico+PQC, IDs numéricos "mágicos".
+                                   clássico+PQC.
 
 Tetos ("quality caps"): qualquer BLOCKER de higiene clássica limita o índice a 4.0;
 qualquer CRITICAL clássico limita a 6.0. Exposição quântica só aplica teto (4.0)
@@ -145,10 +145,6 @@ def compute(res: ScanResult) -> Score:
     if any("vulnerable" in q and ({"resistant", "hybrid"} & q) for q in families.values()):
         d4 += 1.5
         bonus.append("+1.5 coexistência clássico+PQC (suporte a negociação/transição)")
-    numeric = sum(1 for f in F if f.rule == "PQC013")
-    if numeric:
-        d4 -= min(3.0, 0.5 * numeric)
-        bonus.append(f"-{min(3.0, 0.5 * numeric):.1f} IDs numéricos de algoritmo")
     d4 = max(0.0, min(10.0, d4))
 
     dims = {"D1": d1, "D2": d2, "D3": d3, "D4": d4}

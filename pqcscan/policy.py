@@ -32,9 +32,7 @@ RULES = {
     "PQC010": "Parâmetro PQC fora do recomendado",
     "PQC011": "Assinatura baseada em hash com estado (gestão de estado)",
     "PQC012": "Algoritmo fora da lista NIST / pré-padrão",
-    "PQC013": "Identificador de algoritmo numérico (prejudica agilidade)",
     "PQC014": "Validação TLS/JWT desativada",
-    "PQC015": "Domínio legado com dependência de TDES (EFT)",
     "PQC100": "Uso de criptografia pós-quântica (positivo)",
     "PQC101": "Uso de esquema híbrido PQC/clássico (positivo)",
     "PQC102": "Primitiva simétrica/hash aprovada",
@@ -42,7 +40,7 @@ RULES = {
 
 # regras que medem higiene clássica (entram em D1 e nos "caps")
 CLASSICAL_RULES = {"PQC003", "PQC004", "PQC005", "PQC006", "PQC007", "PQC008",
-                   "PQC009", "PQC014", "PQC015", "PQC012"}
+                   "PQC009", "PQC014", "PQC012"}
 
 
 @dataclass
@@ -132,8 +130,6 @@ def assess(alg: kb.Alg, usage: str | None, p: Profile) -> list[tuple[str, str, s
             out.append(("PQC006", "MAJOR" if alg.id == "PAD_PKCS1V15" else "MINOR", f"{alg.name}: {alg.fix}"))
         elif k == "protocol":
             out.append(("PQC008", "MAJOR" if p.as_of.year >= 2029 else "MINOR", f"{alg.name}: {alg.note}"))
-        elif alg.id == "EFT_TDES":
-            out.append(("PQC015", "INFO", alg.fix))
     elif alg.status in ("prestandard",):
         out.append(("PQC012", "MAJOR", f"{alg.name}: {alg.fix}"))
     elif alg.status == "nonstandard":

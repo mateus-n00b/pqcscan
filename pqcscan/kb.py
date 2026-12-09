@@ -284,8 +284,6 @@ _a("TLS_NO_VERIFY", "Validação de certificado desativada", "other", status="br
    fix="Nunca desative a verificação de certificado/hostname.")
 _a("JWT_NONE", "JWT alg=none", "other", status="broken",
    fix="Rejeite alg=none; fixe a lista de algoritmos aceitos.")
-_a("EFT_TDES", "Operação EFT/pagamentos (TDES legado)", "other", status="deprecated",
-   fix="Migre chaves de pagamento para AES (DUKPT AES X9.24-3, TR-31 key block 'D').")
 
 
 def get(alg_id: str) -> Alg:
