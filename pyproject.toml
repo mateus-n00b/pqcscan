@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pqcscan"
+version = "0.1.0"
+description = "Análise estática de maturidade criptográfica pós-quântica (NIST IR 8547) para CI/CD"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+pqcscan = "pqcscan.cli:main"
+
+[tool.setuptools]
+packages = ["pqcscan"]

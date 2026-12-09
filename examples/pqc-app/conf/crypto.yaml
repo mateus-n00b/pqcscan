@@ -1,0 +1,9 @@
+# algoritmos externalizados: trocar aqui, sem recompilar
+crypto:
+  kem_algorithm: ML-KEM-768
+  signature_algorithm: ML-DSA-65
+  legacy_signature_algorithm: ECDSA
+  hash: SHA-384
+  tls:
+    protocol: TLSv1.3
+    groups: X25519MLKEM768:SecP384r1MLKEM1024

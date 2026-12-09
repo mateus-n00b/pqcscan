@@ -1,0 +1,87 @@
+name: pqcscan
+description: Maturidade criptográfica pós-quântica (NIST IR 8547) — inventário, achados, CBOM e índice 0-10
+branding: { icon: lock, color: blue }
+
+inputs:
+  path:
+    description: Diretório a varrer
+    default: "."
+  profile:
+    description: "general | federal-hva"
+    default: general
+  fail-under:
+    description: Reprova se o índice ficar abaixo deste valor (vazio = não verifica)
+    default: ""
+  fail-on:
+    description: "Reprova se houver achado com esta severidade ou maior (blocker, critical, major, minor; vazio = não verifica)"
+    default: critical
+  baseline:
+    description: JSON de baseline; se existir, o gate considera só achados novos
+    default: .pqcscan-baseline.json
+  upload-sarif:
+    description: Envia o SARIF ao GitHub Code Scanning (exige permissão security-events:write)
+    default: "true"
+  extra-args:
+    description: Argumentos adicionais para `pqcscan scan`
+    default: ""
+
+outputs:
+  score:
+    description: Índice de maturidade (0-10)
+    value: ${{ steps.scan.outputs.score }}
+  rating:
+    description: Nota (A-E)
+    value: ${{ steps.scan.outputs.rating }}
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with: { python-version: "3.12" }
+
+    - name: Instalar pqcscan
+      shell: bash
+      run: pip install --quiet "${{ github.action_path }}"
+
+    - name: Varredura
+      id: scan
+      shell: bash
+      env:
+        P_PATH: ${{ inputs.path }}
+        P_PROFILE: ${{ inputs.profile }}
+        P_FAIL_UNDER: ${{ inputs.fail-under }}
+        P_FAIL_ON: ${{ inputs.fail-on }}
+        P_BASELINE: ${{ inputs.baseline }}
+        P_EXTRA: ${{ inputs.extra-args }}
+      run: |
+        args=(scan "$P_PATH" --profile "$P_PROFILE"
+              -o json=pqcscan.json -o sarif=pqcscan.sarif -o cbom=cbom.json -o html=pqcscan.html
+              -o "markdown=$GITHUB_STEP_SUMMARY")
+        [ -n "$P_FAIL_UNDER" ] && args+=(--fail-under "$P_FAIL_UNDER")
+        [ -n "$P_FAIL_ON" ]    && args+=(--fail-on "$P_FAIL_ON")
+        if [ -f "$P_BASELINE" ]; then args+=(--baseline "$P_BASELINE" --new-only); fi
+        set +e
+        pqcscan "${args[@]}" $P_EXTRA
+        rc=$?
+        set -e
+        python3 -c "import json;s=json.load(open('pqcscan.json'))['score'];print(f\"score={s['value']}\");print(f\"rating={s['rating']}\")" >> "$GITHUB_OUTPUT"
+        echo "rc=$rc" >> "$GITHUB_OUTPUT"
+
+    - name: Enviar SARIF
+      if: ${{ always() && inputs.upload-sarif == 'true' }}
+      uses: github/codeql-action/upload-sarif@v3
+      with: { sarif_file: pqcscan.sarif, category: pqcscan }
+
+    - name: Publicar relatórios
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: pqcscan-report
+        path: |
+          pqcscan.html
+          cbom.json
+          pqcscan.json
+
+    - name: Quality gate
+      shell: bash
+      run: exit ${{ steps.scan.outputs.rc }}

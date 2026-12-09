@@ -1,0 +1,659 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:3edc3154-4298-4ed4-a5d1-bf281e8fa936",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-09T17:28:59+00:00",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "pqcscan",
+          "version": "0.1.0"
+        }
+      ]
+    },
+    "properties": [
+      {
+        "name": "pqcscan:maturityIndex",
+        "value": "1.5"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/3DES_168",
+      "name": "3DES (3 chaves)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "parameterSetIdentifier": "3DES (3 chaves)",
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqcscan:status",
+          "value": "quebrado/desautorizado"
+        },
+        {
+          "name": "pqcscan:quantum",
+          "value": "resistant"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/hsm_sign.c",
+            "line": 14
+          },
+          {
+            "location": "src/tokens.py",
+            "line": 26
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/AES",
+      "name": "AES (tamanho indefinido)",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "parameterSetIdentifier": "AES (tamanho indefinido)",
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 1
+        }
+      },
+      "properties": [
+        {
+          "name": "pqcscan:status",
+          "value": "aprovado"
+        },
+        {
+          "name": "pqcscan:quantum",
+          "value": "resistant"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/Crypto.java",
+            "line": 8
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/CBC",
+      "name": "Modo CBC",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other",
+          "parameterSetIdentifier": "Modo CBC"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqcscan:status",
+          "value": "desaconselhado"
+        },
+        {
+          "name": "pqcscan:quantum",
+          "value": "None"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/tokens.py",
+            "line": 26
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/ECB",
+      "name": "Modo ECB",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other",
+          "parameterSetIdentifier": "Modo ECB"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqcscan:status",
+          "value": "quebrado/desautorizado"
+        },
+        {
+          "name": "pqcscan:quantum",
+          "value": "None"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/Crypto.java",
+            "line": 8
+          },
+          {
+            "location": "src/hsm_sign.c",
+            "line": 33
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/ECDH",
+      "name": "ECDH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "parameterSetIdentifier": "ECDH",
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqcscan:status",
+          "value": "quantum-vulnerável"
+        },
+        {
+          "name": "pqcscan:quantum",
+          "value": "vulnerable"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/hsm_sign.c",
+            "line": 42
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/HMAC_SHA256",
+      "name": "HMAC-SHA256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "mac",
+          "parameterSetIdentifier": "HMAC-SHA256",
+          "classicalSecurityLevel": 256,
+          "nistQuantumSecurityLevel": 5
+        }
+      },
+      "properties": [
+        {
+          "name": "pqcscan:status",
+          "value": "aprovado"
+        },
+        {
+          "name": "pqcscan:quantum",
+          "value": "resistant"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/tokens.py",
+            "line": 35
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/MD5",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "MD5",
+          "classicalSecurityLevel": 0,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqcscan:status",
+          "value": "quebrado/desautorizado"
+        },
+        {
+          "name": "pqcscan:quantum",
+          "value": "resistant"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/hsm_sign.c",
+            "line": 26
+          },
+          {
+            "location": "src/tokens.py",
+            "line": 12
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/PAD_PKCS1V15",
+      "name": "PKCS#1 v1.5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "other",
+          "parameterSetIdentifier": "PKCS#1 v1.5"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqcscan:status",
+          "value": "desaconselhado"
+        },
+        {
+          "name": "pqcscan:quantum",
+          "value": "None"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/Crypto.java",
+            "line": 9
+          },
+          {
+            "location": "src/hsm_sign.c",
+            "line": 34
+          },
+          {
+            "location": "src/tokens.py",
+            "line": 22
+          },
+          {
+            "location": "src/tokens.py",
+            "line": 35
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/RSA",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "parameterSetIdentifier": "RSA",
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqcscan:status",
+          "value": "quantum-vulnerável"
+        },
+        {
+          "name": "pqcscan:quantum",
+          "value": "vulnerable"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/Crypto.java",
+            "line": 9
+          },
+          {
+            "location": "src/Crypto.java",
+            "line": 11
+          },
+          {
+            "location": "src/tokens.py",
+            "line": 35
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/RSA1024",
+      "name": "RSA-1024",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "parameterSetIdentifier": "RSA-1024",
+          "classicalSecurityLevel": 80,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqcscan:status",
+          "value": "quebrado/desautorizado"
+        },
+        {
+          "name": "pqcscan:quantum",
+          "value": "vulnerable"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/hsm_sign.c",
+            "line": 12
+          },
+          {
+            "location": "src/tokens.py",
+            "line": 16
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/RSA2048",
+      "name": "RSA-2048",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "parameterSetIdentifier": "RSA-2048",
+          "classicalSecurityLevel": 112,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqcscan:status",
+          "value": "quantum-vulnerável"
+        },
+        {
+          "name": "pqcscan:quantum",
+          "value": "vulnerable"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/server.crt",
+            "line": 1
+          },
+          {
+            "location": "keys/server.key",
+            "line": 1
+          },
+          {
+            "location": "src/Crypto.java",
+            "line": 12
+          },
+          {
+            "location": "src/hsm_sign.c",
+            "line": 15
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/SECP256R1",
+      "name": "P-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "parameterSetIdentifier": "P-256",
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqcscan:status",
+          "value": "quantum-vulnerável"
+        },
+        {
+          "name": "pqcscan:quantum",
+          "value": "vulnerable"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "conf/nginx.conf",
+            "line": 5
+          },
+          {
+            "location": "src/hsm_sign.c",
+            "line": 13
+          },
+          {
+            "location": "src/tokens.py",
+            "line": 17
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/SHA1",
+      "name": "SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "SHA-1",
+          "classicalSecurityLevel": 80,
+          "nistQuantumSecurityLevel": 0
+        }
+      },
+      "properties": [
+        {
+          "name": "pqcscan:status",
+          "value": "quebrado/desautorizado"
+        },
+        {
+          "name": "pqcscan:quantum",
+          "value": "resistant"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "keys/server.crt",
+            "line": 1
+          },
+          {
+            "location": "src/Crypto.java",
+            "line": 10
+          },
+          {
+            "location": "src/Crypto.java",
+            "line": 11
+          },
+          {
+            "location": "src/hsm_sign.c",
+            "line": 25
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/SHA256",
+      "name": "SHA-256",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "parameterSetIdentifier": "SHA-256",
+          "classicalSecurityLevel": 128,
+          "nistQuantumSecurityLevel": 2
+        }
+      },
+      "properties": [
+        {
+          "name": "pqcscan:status",
+          "value": "aprovado"
+        },
+        {
+          "name": "pqcscan:quantum",
+          "value": "resistant"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "src/tokens.py",
+            "line": 35
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/TLS10",
+      "name": "TLS 1.0",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.0"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqcscan:status",
+          "value": "quebrado/desautorizado"
+        },
+        {
+          "name": "pqcscan:quantum",
+          "value": "None"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "conf/nginx.conf",
+            "line": 3
+          },
+          {
+            "location": "src/tokens.py",
+            "line": 30
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/TLS11",
+      "name": "TLS 1.1",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.1"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqcscan:status",
+          "value": "quebrado/desautorizado"
+        },
+        {
+          "name": "pqcscan:quantum",
+          "value": "None"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "conf/nginx.conf",
+            "line": 3
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/TLS12",
+      "name": "TLS 1.2",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls",
+          "version": "TLS 1.2"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqcscan:status",
+          "value": "desaconselhado"
+        },
+        {
+          "name": "pqcscan:quantum",
+          "value": "None"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "conf/nginx.conf",
+            "line": 3
+          }
+        ]
+      }
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/WEAK_SUITE",
+      "name": "Cipher suite fraca",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "other",
+          "version": "Cipher suite fraca"
+        }
+      },
+      "properties": [
+        {
+          "name": "pqcscan:status",
+          "value": "quebrado/desautorizado"
+        },
+        {
+          "name": "pqcscan:quantum",
+          "value": "None"
+        }
+      ],
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "conf/nginx.conf",
+            "line": 4
+          }
+        ]
+      }
+    }
+  ]
+}

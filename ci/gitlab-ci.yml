@@ -1,0 +1,12 @@
+pqcscan:
+  stage: test
+  image: python:3.12-slim
+  script:
+    - pip install ./tools/pqcscan
+    - pqcscan scan . -o sarif=gl-pqcscan.sarif -o cbom=cbom.json -o html=pqcscan.html -o sonar=pqcscan-sonar.json
+        --baseline .pqcscan-baseline.json --new-only --fail-on critical --fail-under 4
+  artifacts:
+    when: always
+    paths: [pqcscan.html, cbom.json, pqcscan-sonar.json]
+    reports:
+      sast: gl-pqcscan.sarif

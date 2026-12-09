@@ -1,0 +1,27 @@
+# Copie para .github/workflows/pqcscan.yml em cada repositório que será analisado.
+# Pré-requisito: o pqcscan publicado num repositório GitHub (ex.: SUA-ORG/pqcscan) com a tag v0.1.0.
+name: pqc-maturity
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+  security-events: write      # upload SARIF para Code Scanning
+jobs:
+  pqcscan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: SUA-ORG/pqcscan@v0.1.0
+        with:
+          fail-on: critical         # vazio = não reprova por severidade
+          fail-under: "4"           # vazio = não reprova pelo índice
+          # profile: federal-hva
+          # upload-sarif: "false"   # repositório privado sem GitHub Advanced Security
+
+# Variante sem Action (instala direto do repositório da ferramenta):
+#   - uses: actions/setup-python@v5
+#     with: { python-version: "3.12" }
+#   - run: pip install "git+https://github.com/SUA-ORG/pqcscan@v0.1.0"
+#   - run: pqcscan scan . -o sarif=pqcscan.sarif -o "markdown=$GITHUB_STEP_SUMMARY" --fail-on critical

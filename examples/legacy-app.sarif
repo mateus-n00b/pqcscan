@@ -1,0 +1,1442 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "pqcscan",
+          "version": "0.1.0",
+          "informationUri": "https://doi.org/10.6028/NIST.IR.8547",
+          "rules": [
+            {
+              "id": "PQC001",
+              "name": "PQC001",
+              "shortDescription": {
+                "text": "Estabelecimento de chave vulnerável a computador quântico (HNDL)"
+              },
+              "helpUri": "https://doi.org/10.6028/NIST.IR.8547",
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum"
+                ]
+              }
+            },
+            {
+              "id": "PQC002",
+              "name": "PQC002",
+              "shortDescription": {
+                "text": "Assinatura digital vulnerável a computador quântico"
+              },
+              "helpUri": "https://doi.org/10.6028/NIST.IR.8547",
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum"
+                ]
+              }
+            },
+            {
+              "id": "PQC003",
+              "name": "PQC003",
+              "shortDescription": {
+                "text": "Algoritmo quebrado ou desautorizado"
+              },
+              "helpUri": "https://doi.org/10.6028/NIST.IR.8547",
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum"
+                ]
+              }
+            },
+            {
+              "id": "PQC004",
+              "name": "PQC004",
+              "shortDescription": {
+                "text": "Tamanho de chave/curva insuficiente"
+              },
+              "helpUri": "https://doi.org/10.6028/NIST.IR.8547",
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum"
+                ]
+              }
+            },
+            {
+              "id": "PQC005",
+              "name": "PQC005",
+              "shortDescription": {
+                "text": "Modo de operação inseguro"
+              },
+              "helpUri": "https://doi.org/10.6028/NIST.IR.8547",
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum"
+                ]
+              }
+            },
+            {
+              "id": "PQC006",
+              "name": "PQC006",
+              "shortDescription": {
+                "text": "Padding inseguro ou desaconselhado"
+              },
+              "helpUri": "https://doi.org/10.6028/NIST.IR.8547",
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum"
+                ]
+              }
+            },
+            {
+              "id": "PQC007",
+              "name": "PQC007",
+              "shortDescription": {
+                "text": "Primitiva de 112 bits (desautorizada em 2030)"
+              },
+              "helpUri": "https://doi.org/10.6028/NIST.IR.8547",
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum"
+                ]
+              }
+            },
+            {
+              "id": "PQC008",
+              "name": "PQC008",
+              "shortDescription": {
+                "text": "Protocolo/configuração obsoleta"
+              },
+              "helpUri": "https://doi.org/10.6028/NIST.IR.8547",
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum"
+                ]
+              }
+            },
+            {
+              "id": "PQC009",
+              "name": "PQC009",
+              "shortDescription": {
+                "text": "Material de chave privada versionado"
+              },
+              "helpUri": "https://doi.org/10.6028/NIST.IR.8547",
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum"
+                ]
+              }
+            },
+            {
+              "id": "PQC010",
+              "name": "PQC010",
+              "shortDescription": {
+                "text": "Parâmetro PQC fora do recomendado"
+              },
+              "helpUri": "https://doi.org/10.6028/NIST.IR.8547",
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum"
+                ]
+              }
+            },
+            {
+              "id": "PQC011",
+              "name": "PQC011",
+              "shortDescription": {
+                "text": "Assinatura baseada em hash com estado (gestão de estado)"
+              },
+              "helpUri": "https://doi.org/10.6028/NIST.IR.8547",
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum"
+                ]
+              }
+            },
+            {
+              "id": "PQC012",
+              "name": "PQC012",
+              "shortDescription": {
+                "text": "Algoritmo fora da lista NIST / pré-padrão"
+              },
+              "helpUri": "https://doi.org/10.6028/NIST.IR.8547",
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum"
+                ]
+              }
+            },
+            {
+              "id": "PQC013",
+              "name": "PQC013",
+              "shortDescription": {
+                "text": "Identificador de algoritmo numérico (prejudica agilidade)"
+              },
+              "helpUri": "https://doi.org/10.6028/NIST.IR.8547",
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum"
+                ]
+              }
+            },
+            {
+              "id": "PQC014",
+              "name": "PQC014",
+              "shortDescription": {
+                "text": "Validação TLS/JWT desativada"
+              },
+              "helpUri": "https://doi.org/10.6028/NIST.IR.8547",
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum"
+                ]
+              }
+            },
+            {
+              "id": "PQC015",
+              "name": "PQC015",
+              "shortDescription": {
+                "text": "Domínio legado com dependência de TDES (EFT)"
+              },
+              "helpUri": "https://doi.org/10.6028/NIST.IR.8547",
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum"
+                ]
+              }
+            },
+            {
+              "id": "PQC100",
+              "name": "PQC100",
+              "shortDescription": {
+                "text": "Uso de criptografia pós-quântica (positivo)"
+              },
+              "helpUri": "https://doi.org/10.6028/NIST.IR.8547",
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum"
+                ]
+              }
+            },
+            {
+              "id": "PQC101",
+              "name": "PQC101",
+              "shortDescription": {
+                "text": "Uso de esquema híbrido PQC/clássico (positivo)"
+              },
+              "helpUri": "https://doi.org/10.6028/NIST.IR.8547",
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum"
+                ]
+              }
+            },
+            {
+              "id": "PQC102",
+              "name": "PQC102",
+              "shortDescription": {
+                "text": "Primitiva simétrica/hash aprovada"
+              },
+              "helpUri": "https://doi.org/10.6028/NIST.IR.8547",
+              "properties": {
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "PQC009",
+          "level": "error",
+          "message": {
+            "text": "Chave privada no repositório Correção: Remova a chave do repositório, revogue/rotacione e use HSM/cofre de segredos."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "keys/server.key"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "89ff283ad99faff5"
+          },
+          "properties": {
+            "severity": "BLOCKER",
+            "algorithm": "Chave privada no repositório",
+            "quantum": null
+          }
+        },
+        {
+          "ruleId": "PQC004",
+          "level": "error",
+          "message": {
+            "text": "RSA-1024: Chave RSA < 2048 bits é desautorizada. Correção: Use no mínimo RSA-3072 de imediato e planeje ML-KEM (FIPS 203) / ML-DSA (FIPS 204)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/hsm_sign.c"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 55
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "9f6c1047f61ed63f"
+          },
+          "properties": {
+            "severity": "BLOCKER",
+            "algorithm": "RSA-1024",
+            "quantum": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "PQC003",
+          "level": "error",
+          "message": {
+            "text": "MD5: Colisões práticas desde 2004; não aprovado pelo NIST. Correção: Use SHA-256/SHA-384/SHA-512 ou SHA3-256+ (SHA-384+ p/ categoria 4-5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/hsm_sign.c"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 27
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "33ccc54f9d3640e2"
+          },
+          "properties": {
+            "severity": "BLOCKER",
+            "algorithm": "MD5",
+            "quantum": "resistant"
+          }
+        },
+        {
+          "ruleId": "PQC003",
+          "level": "error",
+          "message": {
+            "text": "MD5: Colisões práticas desde 2004; não aprovado pelo NIST. Correção: Use SHA-256/SHA-384/SHA-512 ou SHA3-256+ (SHA-384+ p/ categoria 4-5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/tokens.py"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "8a3398405cd34680"
+          },
+          "properties": {
+            "severity": "BLOCKER",
+            "algorithm": "MD5",
+            "quantum": "resistant"
+          }
+        },
+        {
+          "ruleId": "PQC004",
+          "level": "error",
+          "message": {
+            "text": "RSA-1024: Chave RSA < 2048 bits é desautorizada. Correção: Use no mínimo RSA-3072 de imediato e planeje ML-KEM (FIPS 203) / ML-DSA (FIPS 204)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/tokens.py"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "fb04829577d65c7a"
+          },
+          "properties": {
+            "severity": "BLOCKER",
+            "algorithm": "RSA-1024",
+            "quantum": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "PQC014",
+          "level": "error",
+          "message": {
+            "text": "Validação de certificado desativada Correção: Nunca desative a verificação de certificado/hostname."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/tokens.py"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 30
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "65d76b2095c5bda3"
+          },
+          "properties": {
+            "severity": "BLOCKER",
+            "algorithm": "Validação de certificado desativada",
+            "quantum": null
+          }
+        },
+        {
+          "ruleId": "PQC008",
+          "level": "error",
+          "message": {
+            "text": "TLS 1.0 é obsoleto/inseguro Correção: Use TLS 1.3 (obrigatório p/ órgãos federais até 02/01/2030) com grupo híbrido X25519MLKEM768."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "conf/nginx.conf"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "83218cf84b25d884"
+          },
+          "properties": {
+            "severity": "CRITICAL",
+            "algorithm": "TLS 1.0",
+            "quantum": null
+          }
+        },
+        {
+          "ruleId": "PQC008",
+          "level": "error",
+          "message": {
+            "text": "TLS 1.1 é obsoleto/inseguro Correção: Use TLS 1.3 (obrigatório p/ órgãos federais até 02/01/2030) com grupo híbrido X25519MLKEM768."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "conf/nginx.conf"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 25
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "60f2e21ff269a783"
+          },
+          "properties": {
+            "severity": "CRITICAL",
+            "algorithm": "TLS 1.1",
+            "quantum": null
+          }
+        },
+        {
+          "ruleId": "PQC008",
+          "level": "error",
+          "message": {
+            "text": "Cipher suite fraca é obsoleto/inseguro Correção: Remova suites com RC4/DES/3DES/NULL/EXPORT/MD5/anon."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "conf/nginx.conf"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 45
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "e74a0aaa55adccfa"
+          },
+          "properties": {
+            "severity": "CRITICAL",
+            "algorithm": "Cipher suite fraca",
+            "quantum": null
+          }
+        },
+        {
+          "ruleId": "PQC001",
+          "level": "error",
+          "message": {
+            "text": "P-256 é vulnerável ao algoritmo de Shor — risco HNDL (Mosca: 2026+X5+Y5 > Z2035) Correção: Migre para ML-KEM-768 (FIPS 203) ou híbrido X25519MLKEM768 durante a transição."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "conf/nginx.conf"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "0b133461013853dd"
+          },
+          "properties": {
+            "severity": "CRITICAL",
+            "algorithm": "P-256",
+            "quantum": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "PQC001",
+          "level": "error",
+          "message": {
+            "text": "RSA-2048 é vulnerável ao algoritmo de Shor — risco HNDL (Mosca: 2026+X5+Y5 > Z2035) Correção: Migre para ML-KEM-768 (FIPS 203) ou híbrido X25519MLKEM768 durante a transição."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "keys/server.crt"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "46b9f6986868c536"
+          },
+          "properties": {
+            "severity": "CRITICAL",
+            "algorithm": "RSA-2048",
+            "quantum": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "PQC003",
+          "level": "error",
+          "message": {
+            "text": "SHA-1: Colisão <80 bits; depreciado e desautorizado em módulos FIPS após 2030. Correção: Use SHA-256/SHA-384/SHA-512 ou SHA3-256+ (SHA-384+ p/ categoria 4-5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "keys/server.crt"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "888ef2fe00839ec7"
+          },
+          "properties": {
+            "severity": "CRITICAL",
+            "algorithm": "SHA-1",
+            "quantum": "resistant"
+          }
+        },
+        {
+          "ruleId": "PQC001",
+          "level": "error",
+          "message": {
+            "text": "RSA-2048 é vulnerável ao algoritmo de Shor — risco HNDL (Mosca: 2026+X5+Y5 > Z2035) Correção: Migre para ML-KEM-768 (FIPS 203) ou híbrido X25519MLKEM768 durante a transição."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "keys/server.key"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "0e0dfd312e992cc8"
+          },
+          "properties": {
+            "severity": "CRITICAL",
+            "algorithm": "RSA-2048",
+            "quantum": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "PQC005",
+          "level": "error",
+          "message": {
+            "text": "Modo ECB: ECB vaza padrões do texto claro. Correção: Use GCM (AEAD) ou CBC/CTR + HMAC (encrypt-then-MAC)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Crypto.java"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "3daa2385bce4a907"
+          },
+          "properties": {
+            "severity": "CRITICAL",
+            "algorithm": "Modo ECB",
+            "quantum": null
+          }
+        },
+        {
+          "ruleId": "PQC001",
+          "level": "error",
+          "message": {
+            "text": "RSA é vulnerável ao algoritmo de Shor — risco HNDL (Mosca: 2026+X5+Y5 > Z2035) Correção: Migre para ML-KEM-768 (FIPS 203) ou híbrido X25519MLKEM768 durante a transição."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Crypto.java"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 40
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "da41cd18a3b1cd03"
+          },
+          "properties": {
+            "severity": "CRITICAL",
+            "algorithm": "RSA",
+            "quantum": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "PQC003",
+          "level": "error",
+          "message": {
+            "text": "SHA-1: Colisão <80 bits; depreciado e desautorizado em módulos FIPS após 2030. Correção: Use SHA-256/SHA-384/SHA-512 ou SHA3-256+ (SHA-384+ p/ categoria 4-5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Crypto.java"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 55
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "7da5bb94989f9d30"
+          },
+          "properties": {
+            "severity": "CRITICAL",
+            "algorithm": "SHA-1",
+            "quantum": "resistant"
+          }
+        },
+        {
+          "ruleId": "PQC003",
+          "level": "error",
+          "message": {
+            "text": "SHA-1: Colisão <80 bits; depreciado e desautorizado em módulos FIPS após 2030. Correção: Use SHA-256/SHA-384/SHA-512 ou SHA3-256+ (SHA-384+ p/ categoria 4-5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Crypto.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 46
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "57d8756dc7e8724b"
+          },
+          "properties": {
+            "severity": "CRITICAL",
+            "algorithm": "SHA-1",
+            "quantum": "resistant"
+          }
+        },
+        {
+          "ruleId": "PQC001",
+          "level": "error",
+          "message": {
+            "text": "RSA-2048 é vulnerável ao algoritmo de Shor — risco HNDL (Mosca: 2026+X5+Y5 > Z2035) Correção: Migre para ML-KEM-768 (FIPS 203) ou híbrido X25519MLKEM768 durante a transição."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Crypto.java"
+                },
+                "region": {
+                  "startLine": 12,
+                  "startColumn": 32
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "3eae69476d9721ec"
+          },
+          "properties": {
+            "severity": "CRITICAL",
+            "algorithm": "RSA-2048",
+            "quantum": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "PQC001",
+          "level": "error",
+          "message": {
+            "text": "P-256 é vulnerável ao algoritmo de Shor — risco HNDL (Mosca: 2026+X5+Y5 > Z2035) Correção: Migre para ML-KEM-768 (FIPS 203) ou híbrido X25519MLKEM768 durante a transição."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/hsm_sign.c"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 48
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "1350c7a2b6e84958"
+          },
+          "properties": {
+            "severity": "CRITICAL",
+            "algorithm": "P-256",
+            "quantum": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "PQC003",
+          "level": "error",
+          "message": {
+            "text": "3DES (3 chaves): TDEA desautorizado para cifração após 2023 (SP 800-131A r2); bloco de 64 bits (Sweet32). Correção: Use AES-256 em modo autenticado (GCM) ou Ascon-AEAD128."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/hsm_sign.c"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 50
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "974f69a91e3c8d41"
+          },
+          "properties": {
+            "severity": "CRITICAL",
+            "algorithm": "3DES (3 chaves)",
+            "quantum": "resistant"
+          }
+        },
+        {
+          "ruleId": "PQC001",
+          "level": "error",
+          "message": {
+            "text": "RSA-2048 é vulnerável ao algoritmo de Shor — risco HNDL (Mosca: 2026+X5+Y5 > Z2035) Correção: Migre para ML-KEM-768 (FIPS 203) ou híbrido X25519MLKEM768 durante a transição."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/hsm_sign.c"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 51
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "01e493c29fb2fba4"
+          },
+          "properties": {
+            "severity": "CRITICAL",
+            "algorithm": "RSA-2048",
+            "quantum": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "PQC003",
+          "level": "error",
+          "message": {
+            "text": "SHA-1: Colisão <80 bits; depreciado e desautorizado em módulos FIPS após 2030. Correção: Use SHA-256/SHA-384/SHA-512 ou SHA3-256+ (SHA-384+ p/ categoria 4-5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/hsm_sign.c"
+                },
+                "region": {
+                  "startLine": 25,
+                  "startColumn": 27
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "e7f154742763d70d"
+          },
+          "properties": {
+            "severity": "CRITICAL",
+            "algorithm": "SHA-1",
+            "quantum": "resistant"
+          }
+        },
+        {
+          "ruleId": "PQC005",
+          "level": "error",
+          "message": {
+            "text": "Modo ECB: ECB vaza padrões do texto claro. Correção: Use GCM (AEAD) ou CBC/CTR + HMAC (encrypt-then-MAC)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/hsm_sign.c"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "9a542ab65d09d861"
+          },
+          "properties": {
+            "severity": "CRITICAL",
+            "algorithm": "Modo ECB",
+            "quantum": null
+          }
+        },
+        {
+          "ruleId": "PQC001",
+          "level": "error",
+          "message": {
+            "text": "ECDH é vulnerável ao algoritmo de Shor — risco HNDL (Mosca: 2026+X5+Y5 > Z2035) Correção: Migre para ML-KEM-768 (FIPS 203) ou híbrido X25519MLKEM768 durante a transição."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/hsm_sign.c"
+                },
+                "region": {
+                  "startLine": 42,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "6f50985e36343d79"
+          },
+          "properties": {
+            "severity": "CRITICAL",
+            "algorithm": "ECDH",
+            "quantum": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "PQC001",
+          "level": "error",
+          "message": {
+            "text": "P-256 é vulnerável ao algoritmo de Shor — risco HNDL (Mosca: 2026+X5+Y5 > Z2035) Correção: Migre para ML-KEM-768 (FIPS 203) ou híbrido X25519MLKEM768 durante a transição."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/tokens.py"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 35
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "863b56146f2cb964"
+          },
+          "properties": {
+            "severity": "CRITICAL",
+            "algorithm": "P-256",
+            "quantum": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "PQC003",
+          "level": "error",
+          "message": {
+            "text": "3DES (3 chaves): TDEA desautorizado para cifração após 2023 (SP 800-131A r2); bloco de 64 bits (Sweet32). Correção: Use AES-256 em modo autenticado (GCM) ou Ascon-AEAD128."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/tokens.py"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "201c75923e8057a1"
+          },
+          "properties": {
+            "severity": "CRITICAL",
+            "algorithm": "3DES (3 chaves)",
+            "quantum": "resistant"
+          }
+        },
+        {
+          "ruleId": "PQC008",
+          "level": "error",
+          "message": {
+            "text": "TLS 1.0 é obsoleto/inseguro Correção: Use TLS 1.3 (obrigatório p/ órgãos federais até 02/01/2030) com grupo híbrido X25519MLKEM768."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/tokens.py"
+                },
+                "region": {
+                  "startLine": 30,
+                  "startColumn": 26
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "ceda383b8d00b3fc"
+          },
+          "properties": {
+            "severity": "CRITICAL",
+            "algorithm": "TLS 1.0",
+            "quantum": null
+          }
+        },
+        {
+          "ruleId": "PQC006",
+          "level": "warning",
+          "message": {
+            "text": "PKCS#1 v1.5: Cifração: use OAEP (PKCS#1 v1.5 enc é desautorizado — Bleichenbacher). Assinatura: prefira PSS. Correção: Cifração: use OAEP (PKCS#1 v1.5 enc é desautorizado — Bleichenbacher). Assinatura: prefira PSS."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Crypto.java"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 40
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "c5361da177f60c6b"
+          },
+          "properties": {
+            "severity": "MAJOR",
+            "algorithm": "PKCS#1 v1.5",
+            "quantum": null
+          }
+        },
+        {
+          "ruleId": "PQC006",
+          "level": "warning",
+          "message": {
+            "text": "PKCS#1 v1.5: Cifração: use OAEP (PKCS#1 v1.5 enc é desautorizado — Bleichenbacher). Assinatura: prefira PSS. Correção: Cifração: use OAEP (PKCS#1 v1.5 enc é desautorizado — Bleichenbacher). Assinatura: prefira PSS."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/hsm_sign.c"
+                },
+                "region": {
+                  "startLine": 34,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "10a94d8c2d9c2f5c"
+          },
+          "properties": {
+            "severity": "MAJOR",
+            "algorithm": "PKCS#1 v1.5",
+            "quantum": null
+          }
+        },
+        {
+          "ruleId": "PQC006",
+          "level": "warning",
+          "message": {
+            "text": "PKCS#1 v1.5: Cifração: use OAEP (PKCS#1 v1.5 enc é desautorizado — Bleichenbacher). Assinatura: prefira PSS. Correção: Cifração: use OAEP (PKCS#1 v1.5 enc é desautorizado — Bleichenbacher). Assinatura: prefira PSS."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/tokens.py"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 30
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "1bf7ca657d930ec6"
+          },
+          "properties": {
+            "severity": "MAJOR",
+            "algorithm": "PKCS#1 v1.5",
+            "quantum": null
+          }
+        },
+        {
+          "ruleId": "PQC006",
+          "level": "warning",
+          "message": {
+            "text": "PKCS#1 v1.5: Cifração: use OAEP (PKCS#1 v1.5 enc é desautorizado — Bleichenbacher). Assinatura: prefira PSS. Correção: Cifração: use OAEP (PKCS#1 v1.5 enc é desautorizado — Bleichenbacher). Assinatura: prefira PSS."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/tokens.py"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 48
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "01095e8db61d7690"
+          },
+          "properties": {
+            "severity": "MAJOR",
+            "algorithm": "PKCS#1 v1.5",
+            "quantum": null
+          }
+        },
+        {
+          "ruleId": "PQC008",
+          "level": "note",
+          "message": {
+            "text": "TLS 1.2: TLS 1.2 não suporta os grupos híbridos ML-KEM padronizados. Correção: Use TLS 1.3 (obrigatório p/ órgãos federais até 02/01/2030) com grupo híbrido X25519MLKEM768."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "conf/nginx.conf"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 33
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "f36ac1383c9235de"
+          },
+          "properties": {
+            "severity": "MINOR",
+            "algorithm": "TLS 1.2",
+            "quantum": null
+          }
+        },
+        {
+          "ruleId": "PQC002",
+          "level": "note",
+          "message": {
+            "text": "RSA é vulnerável ao algoritmo de Shor — depreciação NIST após 2030 (sem risco HNDL direto) Correção: Migre para ML-DSA-65 (FIPS 204) ou SLH-DSA (FIPS 205); considere assinatura dupla/composta na transição."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Crypto.java"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 46
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "02e581b7a45b3978"
+          },
+          "properties": {
+            "severity": "MINOR",
+            "algorithm": "RSA",
+            "quantum": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "PQC013",
+          "level": "note",
+          "message": {
+            "text": "DGenerateKey() com ID numérico 6 (= ALG_RSA_2048); use a constante simbólica — valores colidem entre namespaces (ex.: 2 = ALG_SHA1 = ALG_3DES_112). Correção: Migre para ML-KEM-768 (FIPS 203) ou híbrido X25519MLKEM768 durante a transição. / Migre para ML-DSA-65 (FIPS 204) ou SLH-DSA (FIPS 205); considere assinatura dupla/composta na transição."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/hsm_sign.c"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 51
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "d2b8437f7060d327"
+          },
+          "properties": {
+            "severity": "MINOR",
+            "algorithm": "RSA-2048",
+            "quantum": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "PQC013",
+          "level": "note",
+          "message": {
+            "text": "DCreateHash() com ID numérico 1 (= ALG_MD5); use a constante simbólica — valores colidem entre namespaces (ex.: 2 = ALG_SHA1 = ALG_3DES_112). Correção: Use SHA-256/SHA-384/SHA-512 ou SHA3-256+ (SHA-384+ p/ categoria 4-5)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/hsm_sign.c"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 27
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "b9fe0418a152b1c5"
+          },
+          "properties": {
+            "severity": "MINOR",
+            "algorithm": "MD5",
+            "quantum": "resistant"
+          }
+        },
+        {
+          "ruleId": "PQC005",
+          "level": "note",
+          "message": {
+            "text": "Modo CBC: Prefira GCM; se CBC, autentique (encrypt-then-MAC) para evitar padding oracle. Correção: Prefira GCM; se CBC, autentique (encrypt-then-MAC) para evitar padding oracle."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/tokens.py"
+                },
+                "region": {
+                  "startLine": 26,
+                  "startColumn": 46
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "231906c9ad43aa6c"
+          },
+          "properties": {
+            "severity": "MINOR",
+            "algorithm": "Modo CBC",
+            "quantum": null
+          }
+        },
+        {
+          "ruleId": "PQC002",
+          "level": "note",
+          "message": {
+            "text": "RSA é vulnerável ao algoritmo de Shor — depreciação NIST após 2030 (sem risco HNDL direto) Correção: Migre para ML-DSA-65 (FIPS 204) ou SLH-DSA (FIPS 205); considere assinatura dupla/composta na transição."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/tokens.py"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 48
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "2531212ce441f6c8"
+          },
+          "properties": {
+            "severity": "MINOR",
+            "algorithm": "RSA",
+            "quantum": "vulnerable"
+          }
+        },
+        {
+          "ruleId": "PQC102",
+          "level": "note",
+          "message": {
+            "text": "AES (tamanho indefinido): categoria PQ 1"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/Crypto.java"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 40
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "32f2f39a4046c9a9"
+          },
+          "properties": {
+            "severity": "INFO",
+            "algorithm": "AES (tamanho indefinido)",
+            "quantum": "resistant"
+          }
+        },
+        {
+          "ruleId": "PQC015",
+          "level": "note",
+          "message": {
+            "text": "Migre chaves de pagamento para AES (DUKPT AES X9.24-3, TR-31 key block 'D'). Correção: Migre chaves de pagamento para AES (DUKPT AES X9.24-3, TR-31 key block 'D')."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/hsm_sign.c"
+                },
+                "region": {
+                  "startLine": 47,
+                  "startColumn": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "619711acd770d05f"
+          },
+          "properties": {
+            "severity": "INFO",
+            "algorithm": "Operação EFT/pagamentos (TDES legado)",
+            "quantum": null
+          }
+        },
+        {
+          "ruleId": "PQC102",
+          "level": "note",
+          "message": {
+            "text": "SHA-256: categoria PQ 2"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/tokens.py"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 48
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "9a66f1eff10e5c6b"
+          },
+          "properties": {
+            "severity": "INFO",
+            "algorithm": "SHA-256",
+            "quantum": "resistant"
+          }
+        },
+        {
+          "ruleId": "PQC102",
+          "level": "note",
+          "message": {
+            "text": "HMAC-SHA256: categoria PQ 5"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "src/tokens.py"
+                },
+                "region": {
+                  "startLine": 35,
+                  "startColumn": 57
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "pqcscan/v1": "fe77679dd1c44582"
+          },
+          "properties": {
+            "severity": "INFO",
+            "algorithm": "HMAC-SHA256",
+            "quantum": "resistant"
+          }
+        }
+      ],
+      "properties": {
+        "pqcMaturityIndex": 1.5,
+        "rating": "E",
+        "level": 0
+      }
+    }
+  ]
+}
