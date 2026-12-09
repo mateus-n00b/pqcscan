@@ -284,34 +284,6 @@
       },
       "results": [
         {
-          "ruleId": "PQC009",
-          "level": "error",
-          "message": {
-            "text": "Chave privada no repositório Correção: Remova a chave do repositório, revogue/rotacione e use HSM/cofre de segredos."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "keys/server.key"
-                },
-                "region": {
-                  "startLine": 1,
-                  "startColumn": 1
-                }
-              }
-            }
-          ],
-          "partialFingerprints": {
-            "pqcscan/v1": "89ff283ad99faff5"
-          },
-          "properties": {
-            "severity": "BLOCKER",
-            "algorithm": "Chave privada no repositório",
-            "quantum": null
-          }
-        },
-        {
           "ruleId": "PQC004",
           "level": "error",
           "message": {
@@ -617,34 +589,6 @@
             "severity": "CRITICAL",
             "algorithm": "SHA-1",
             "quantum": "resistant"
-          }
-        },
-        {
-          "ruleId": "PQC001",
-          "level": "error",
-          "message": {
-            "text": "RSA-2048 é vulnerável ao algoritmo de Shor — risco HNDL (Mosca: 2026+X5+Y5 > Z2035) Correção: Migre para ML-KEM-768 (FIPS 203) ou híbrido X25519MLKEM768 durante a transição."
-          },
-          "locations": [
-            {
-              "physicalLocation": {
-                "artifactLocation": {
-                  "uri": "keys/server.key"
-                },
-                "region": {
-                  "startLine": 1,
-                  "startColumn": 1
-                }
-              }
-            }
-          ],
-          "partialFingerprints": {
-            "pqcscan/v1": "0e0dfd312e992cc8"
-          },
-          "properties": {
-            "severity": "CRITICAL",
-            "algorithm": "RSA-2048",
-            "quantum": "vulnerable"
           }
         },
         {
@@ -1433,7 +1377,7 @@
         }
       ],
       "properties": {
-        "pqcMaturityIndex": 1.5,
+        "pqcMaturityIndex": 1.7,
         "rating": "E",
         "level": 0
       }

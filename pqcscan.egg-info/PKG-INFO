@@ -1,5 +1,0 @@
-Metadata-Version: 2.4
-Name: pqcscan
-Version: 0.1.0
-Summary: Análise estática de maturidade criptográfica pós-quântica (NIST IR 8547) para CI/CD
-Requires-Python: >=3.11

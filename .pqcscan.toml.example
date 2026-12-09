@@ -1,0 +1,9 @@
+# Copie para a raiz do repositório como .pqcscan.toml
+[pqcscan]
+profile = "general"          # ou "federal-hva" (EO 14412 / OMB M-26-15)
+data_lifetime = 10           # Mosca X: anos que os dados precisam permanecer sigilosos
+migration_years = 5          # Mosca Y: tempo estimado para migrar
+crqc_year = 2035             # Mosca Z: ano estimado de um CRQC
+fail_under = 4.0             # quality gate: índice mínimo
+fail_on = "BLOCKER"          # quality gate: severidade que reprova
+exclude = ["docs/*", "tests/fixtures/*"]

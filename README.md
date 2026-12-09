@@ -94,7 +94,7 @@ Exemplos incluídos (referência: 09/12/2026):
 
 | Projeto | Índice | Observação |
 |---|---|---|
-| `examples/legacy-app` (Dinamo RSA-1024/3DES/ECB, MD5, TLS 1.0, chave .key versionada) | **1,5 / E** | teto por BLOCKER, D1 = 0, D2 = 0 |
+| `examples/legacy-app` (Dinamo RSA-1024/3DES/ECB, MD5, TLS 1.0, cert RSA-2048 com SHA-1) | **1,5 / E** | teto por BLOCKER, D1 = 0, D2 = 0 |
 | `examples/pqc-app` (Dinamo ML-KEM-768/ML-DSA-65/SLH-DSA, Go X25519MLKEM768, cert ML-DSA, sshd mlkem768x25519) | **9,4 / A** | ainda há P-384 legado (CRITICAL por HNDL) |
 | `examples/pqc-app` com `--profile federal-hva --as-of 2031-06-01` | **4,0 / D** | o P-384 legado passa do prazo e vira BLOCKER |
 

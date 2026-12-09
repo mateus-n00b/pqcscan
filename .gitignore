@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+
+# Material de chave privada: nunca versionar
+*.key
+*.p12
+*.pfx
+*.jks
+id_rsa*
+id_ecdsa*
+id_ed25519*
+!*.pub
+
+# Saídas locais do pqcscan (os exemplos em examples/ são versionados de propósito)
+/pqcscan.json
+/pqcscan.sarif
+/pqcscan.html
+/cbom.json
+/pqcscan-sonar.json
+
+# IDE / SO
+.vscode/
+.idea/
+.DS_Store
